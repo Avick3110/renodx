@@ -56,6 +56,36 @@ renodx::mods::shader::CustomShaders custom_shaders = {
     CustomShaderEntry(0x4A2023A1),  // composite2_blend_rtv1
     CustomShaderEntry(0x4E63FBE2),  // composite2_multisample
     CustomShaderEntry(0xED7139C7),  // composite2_multisample_blend_rtv1
+    CustomShaderEntry(0xB6E06E98),  // composite lowbit 2.5
+    CustomShaderEntry(0xE6A3FE89),  // composite multisample lowbit 2.5
+    CustomShaderEntry(0x54C1B158),  // composite2 2.5
+    CustomShaderEntry(0x698392C1),  // composite2_multisample 2.5
+    CustomShaderEntry(0xFCCC1510),  // composite2_array_multisample 2.5
+    CustomShaderEntry(0x6C2DE2DF),  // composite2_blend_rtv1 2.5
+    CustomShaderEntry(0x25C004DB),  // composite2_multisample_blend_rtv1 2.5
+    CustomShaderEntry(0xC8F7C8AA),  // composite2_array_multisample_blend_rtv1 2.5
+    CustomShaderEntry(0xFDD4DB9B),  // composite2_multisample_lowbit 2.5
+    CustomShaderEntry(0xFA6E30BA),  // composite2_blend_rtv1_lowbit 2.5
+    CustomShaderEntry(0x78C286CD),  // composite2_multisample_blend_rtv1_lowbit 2.5
+    CustomShaderEntry(0xF791F8A4),  // composite2_array_multisample_blend_rtv1_lowbit 2.5
+    CustomShaderEntry(0xDC2FD8BE),  // output 2.5
+    CustomShaderEntry(0x3CE96EB3),  // upscale 2.5
+    CustomShaderEntry(0xCA49E345),  // lut builder aces 2.5
+    CustomShaderEntry(0xE2D941F2),  // lut builder aces lowbit 2.5
+    CustomShaderEntry(0x0FBE945F),  // lut builder none 2.5
+    CustomShaderEntry(0x4C334EFF),  // lut builder none lowbit 2.5
+    CustomShaderEntry(0x2EBA264B),  // lut builder aces2019 2.5
+    CustomShaderEntry(0x87444B57),  // lut builder aces2019 lowbit 2.5
+    CustomShaderEntry(0x2078D1F6),  // lut builder lottes 2.5
+    CustomShaderEntry(0xA6AAE6CC),  // lut builder lottes lowbit 2.5
+    CustomShaderEntry(0xB3CF56A1),  // lut builder lottes max-channel 2.5
+    CustomShaderEntry(0x5384B712),  // lut builder lottes max-channel lowbit 2.5
+    CustomShaderEntry(0x6E51D052),  // lut builder none fixed curve 2.5
+    CustomShaderEntry(0x245E208A),  // lut builder none fixed curve lowbit 2.5
+    CustomShaderEntry(0x06655E6F),  // film grain overlay 2.5
+    CustomShaderEntry(0x6B84BD23),  // hud 2.5
+    CustomShaderEntry(0xE9E20372),  // hud 2.5 (second variant)
+    CustomShaderEntry(0xA073D885),  // menu 2.5
 };
 
 ShaderInjectData shader_injection;
