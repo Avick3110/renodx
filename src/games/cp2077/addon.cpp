@@ -8,9 +8,12 @@
 #define DEBUG_LEVEL_0
 #define DEBUG_SLIDERS_OFF
 
+#include <sstream>
+
 #include <deps/imgui/imgui.h>
 
 #include "./cp2077.h"
+#include "./pipeline_layouts.hpp"
 
 #include <embed/shaders.h>
 
@@ -541,6 +544,25 @@ BOOL APIENTRY DllMain(HMODULE h_module, DWORD fdw_reason, LPVOID lpv_reserved) {
       if (!reshade::register_addon(h_module)) return FALSE;
       renodx::mods::shader::expected_constant_buffer_index = 14;
       renodx::mods::shader::use_root_signature_cbv = true;
+
+      renodx::mods::shader::on_init_pipeline_layout = [](reshade::api::device* device, auto, auto params) {
+        if (device->get_api() != reshade::api::device_api::d3d12) return false;
+        return cp2077::pipeline_layouts::GetInjectionSkipReason(params) == nullptr;
+      };
+
+      renodx::mods::shader::on_create_pipeline_layout = [](reshade::api::device* device, auto params) {
+        if (device->get_api() != reshade::api::device_api::d3d12) return false;
+
+        const char* skip_reason = cp2077::pipeline_layouts::GetInjectionSkipReason(params);
+        if (skip_reason == nullptr) return true;
+
+        std::stringstream s;
+        s << "[RenoDX Cyberpunk 2077] Skipping pipeline layout injection: " << skip_reason
+          << ", device=" << device << ", params=" << params.size();
+        reshade::log::message(reshade::log::level::info, s.str().c_str());
+        return false;
+      };
+
       reshade::register_event<reshade::addon_event::init_swapchain>(OnInitSwapchain);
 
       break;
